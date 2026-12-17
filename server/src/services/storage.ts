@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { env } from '../config/env.js';
+import { MediaFile } from '../models/MediaFile.js';
 
 export interface StoredFile {
   key: string;
@@ -76,4 +77,44 @@ export class LocalDiskStorageProvider implements StorageProvider {
   }
 }
 
-export const storageProvider: StorageProvider = new LocalDiskStorageProvider();
+/**
+ * MongoDB-backed storage provider for serverless deployments where the local
+ * container filesystem is read-only or ephemeral.
+ */
+export class MongoStorageProvider implements StorageProvider {
+  async saveFile(file: Express.Multer.File): Promise<StoredFile> {
+    const ext = MIME_TO_EXTENSION[file.mimetype] ?? '.jpg';
+    const key = `${crypto.randomUUID()}${ext}`;
+
+    await MediaFile.create({
+      key,
+      mimeType: file.mimetype,
+      size: file.size,
+      data: file.buffer,
+    });
+
+    return {
+      key,
+      url: this.getPublicUrl(key),
+      mimeType: file.mimetype,
+      size: file.size,
+    };
+  }
+
+  async deleteFile(key: string): Promise<void> {
+    const safeKey = path.basename(key);
+    await MediaFile.deleteOne({ key: safeKey });
+  }
+
+  getPublicUrl(key: string): string {
+    return `/uploads/${path.basename(key)}`;
+  }
+}
+
+export const isMongoStorageEnabled =
+  process.env.STORAGE_PROVIDER === 'mongodb' ||
+  (process.env.VERCEL === '1' && !env.UPLOADS_DIR);
+
+export const storageProvider: StorageProvider = isMongoStorageEnabled
+  ? new MongoStorageProvider()
+  : new LocalDiskStorageProvider();

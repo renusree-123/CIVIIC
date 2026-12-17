@@ -8,6 +8,7 @@ export {
   Issue,
   type IssueDocument,
 } from './Issue.js';
+export { MediaFile, type MediaFileDocument } from './MediaFile.js';
 export {
   NOTIFICATION_TYPES,
   Notification,

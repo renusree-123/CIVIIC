@@ -1,16 +1,21 @@
+import path from 'node:path';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, { type Express } from 'express';
 import helmet from 'helmet';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { MediaFile } from './models/MediaFile.js';
 import { createAdminRouter } from './routes/admin.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createGeocodingRouter } from './routes/geocoding.js';
 import { healthRouter } from './routes/health.js';
 import { createIssuesRouter } from './routes/issues.js';
 import { createNotificationsRouter } from './routes/notifications.js';
-import { DEFAULT_UPLOADS_DIR } from './services/storage.js';
+import {
+  DEFAULT_UPLOADS_DIR,
+  isMongoStorageEnabled,
+} from './services/storage.js';
 
 /**
  * Creates and configures the Express application instance.
@@ -56,8 +61,28 @@ export function createApp(): Express {
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
 
-  // Static uploaded media
-  app.use('/uploads', express.static(DEFAULT_UPLOADS_DIR));
+  // Static uploaded media (MongoDB-backed on serverless, local disk otherwise)
+  if (isMongoStorageEnabled) {
+    app.get('/uploads/:key', async (req, res, next) => {
+      try {
+        const safeKey = path.basename(req.params.key);
+        const media = await MediaFile.findOne({ key: safeKey }).select(
+          'mimeType data',
+        );
+        if (!media) {
+          res.status(404).json({ status: 'error', message: 'File not found' });
+          return;
+        }
+        res.setHeader('Content-Type', media.mimeType);
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        res.send(Buffer.from(media.data));
+      } catch (err) {
+        next(err);
+      }
+    });
+  } else {
+    app.use('/uploads', express.static(DEFAULT_UPLOADS_DIR));
+  }
 
   // API v1 routes
   app.use('/api/v1/health', healthRouter);
