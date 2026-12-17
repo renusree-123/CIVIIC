@@ -1,3 +1,4 @@
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
@@ -119,4 +120,21 @@ export function createApp(): Express {
   app.use(errorHandler);
 
   return app;
+}
+
+let cachedApp: Express | undefined;
+
+/**
+ * Default serverless handler export for Vercel when `dist/app.js` is loaded
+ * directly as the Express entrypoint.
+ */
+export default function handler(
+  req: IncomingMessage,
+  res: ServerResponse,
+): void {
+  cachedApp ??= createApp();
+  cachedApp(
+    req as Parameters<Express>[0],
+    res as Parameters<Express>[1],
+  );
 }
