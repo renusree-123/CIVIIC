@@ -1,0 +1,18 @@
+{
+  "name": "civiic",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CIVIIC - Civic Issue & Grievance Management Platform",
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "typecheck": "npm --prefix server run typecheck && npm --prefix client run typecheck",
+    "lint": "npm --prefix server run lint && npm --prefix client run lint",
+    "test": "npm --prefix server run test && npm --prefix client run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

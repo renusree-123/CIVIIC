@@ -1,0 +1,59 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+client/dist/
+server/dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+client/.env
+client/.env.local
+server/.env
+server/.env.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Coverage & test artifacts
+coverage/
+
+# Uploaded media
+uploads/
+server/uploads/
+# All environment files
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Database and other credentials
+*credentials*.env
+**/*credentials*.env
+
+# Private keys
+*.pem
+*.key
+# TypeScript build cache
+*.tsbuildinfo
+
+# Credential files
+*credentials*.env
+**/*credentials*.env
+
+# Private keys
+*.pem
+*.key

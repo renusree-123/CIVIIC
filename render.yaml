@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: civiic-api
+    runtime: node
+    rootDir: server
+    plan: starter
+    numInstances: 1
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/v1/health/ready
+    disk:
+      name: civiic-uploads
+      mountPath: /var/data/civiic/uploads
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: UPLOADS_DIR
+        value: /var/data/civiic/uploads
+      - key: GEOCODING_BASE_URL
+        value: https://nominatim.openstreetmap.org
+      - key: GEOCODING_USER_AGENT
+        value: CIVIIC/1.0 (civic-issue-reporting)
