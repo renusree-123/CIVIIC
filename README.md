@@ -1025,6 +1025,30 @@ The feature was integrated into the three issue details views and passed the rep
 **What I learned:** How audit logs can be reused to create user-facing activity histories, how to design reusable React components and how to test role-based backend functionality.
 
 ---
+### Code0 in action
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/code0-activity-1.png" alt="Code0 activity 1" width="100%"/>
+      <br/><sub><b>Activity 1</b>: architecture and development planning with Code0</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/code0-activity-2.png" alt="Code0 activity 2" width="100%"/>
+      <br/><sub><b>Activity 2</b>: backend security and authorization review</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/code0-activity-3.png" alt="Code0 activity 3" width="100%"/>
+      <br/><sub><b>Activity 3</b>: independent security review and vulnerability analysis</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/code0-activity-4.png" alt="Code0 activity 4" width="100%"/>
+      <br/><sub><b>Activity 4</b>: backend security improvements</sub>
+    </td>
+  </tr>
+</table>
 
 ## Overall Learning from Code0
 
