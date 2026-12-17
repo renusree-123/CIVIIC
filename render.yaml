@@ -1,9 +1,9 @@
 services:
-  - type: web
-    name: civiic-api
-    runtime: node
-    rootDir: server
-    plan: starter
+  - - type: web
+  name: civiic-api
+  runtime: node
+  region: singapore
+  rootDir: server
     numInstances: 1
     buildCommand: npm ci && npm run build
     startCommand: npm run start
