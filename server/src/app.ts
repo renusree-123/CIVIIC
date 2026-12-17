@@ -2,7 +2,8 @@ import path from 'node:path';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import express, { type Express } from 'express';
-import helmet from 'helmet';
+import * as helmetNs from 'helmet';
+import { connectDatabase } from './config/database.js';
 import { env } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { MediaFile } from './models/MediaFile.js';
@@ -16,6 +17,11 @@ import {
   DEFAULT_UPLOADS_DIR,
   isMongoStorageEnabled,
 } from './services/storage.js';
+
+const helmet =
+  typeof helmetNs.default === 'function'
+    ? helmetNs.default
+    : (helmetNs as unknown as typeof helmetNs.default);
 
 /**
  * Creates and configures the Express application instance.
@@ -60,6 +66,22 @@ export function createApp(): Express {
   // JSON request body & cookie parsing
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
+
+  // Ensure MongoDB connection is established on serverless cold starts
+  if (process.env.VERCEL === '1' && env.NODE_ENV !== 'test') {
+    app.use(async (req, _res, next) => {
+      if (req.path === '/api/v1/health/live') {
+        next();
+        return;
+      }
+      try {
+        await connectDatabase();
+        next();
+      } catch (err) {
+        next(err);
+      }
+    });
+  }
 
   // Static uploaded media (MongoDB-backed on serverless, local disk otherwise)
   if (isMongoStorageEnabled) {
