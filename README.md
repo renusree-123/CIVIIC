@@ -467,35 +467,84 @@ npm run build
 These scripts execute the corresponding checks for both the backend and frontend.
 
 ## 📸 Screenshots and Demonstration
+## 📸 Application Preview
 
-Add actual application screenshots in a `docs/screenshots/` directory.
+<sub>Screenshots of the CIVIIC frontend with sample demo data.</sub>
 
-Suggested screenshots:
+<p align="center">
+  <img src="docs/admin-dashboard.png" alt="Admin analytics dashboard" width="100%"/>
+  <br/><sub><b>Admin dashboard</b>: platform-wide counts, resolution rate and monthly complaint trends</sub>
+</p>
 
-| Screenshot | Description |
-|---|---|
-| Home Page | CIVIIC landing page |
-| Citizen Dashboard | Citizen complaint overview |
-| Report Complaint | Complaint submission form |
-| Admin Dashboard | Administrative overview |
-| Department Staff Dashboard | Department complaint management |
-| Complaint Details | Complaint information and updates |
-| Activity Timeline | Chronological complaint history |
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/landing-page.png" alt="CIVIIC landing page" width="100%"/>
+      <br/><sub><b>Landing page</b>: hero section with live backend status</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/citizen-dashboard.png" alt="Citizen dashboard" width="100%"/>
+      <br/><sub><b>Citizen dashboard</b>: complaint counts, status overview and recent reports</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/login.png" alt="Sign in page" width="100%"/>
+      <br/><sub><b>Sign in</b>: one login for citizens, staff and admins</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/register.png" alt="Registration page" width="100%"/>
+      <br/><sub><b>Register</b>: citizens create their own account</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/report-issue.png" alt="Report an issue form" width="100%"/>
+      <br/><sub><b>Report an issue</b>: title, description, category, priority and location</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/notifications.png" alt="Notifications dropdown" width="100%"/>
+      <br/><sub><b>Notifications</b>: live updates in the navbar dropdown</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/issue-details.png" alt="Issue details page" width="100%"/>
+      <br/><sub><b>Issue details</b>: status, priority, votes and location</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/admin-assign-issue.png" alt="Admin assigning a complaint" width="100%"/>
+      <br/><sub><b>Assign complaint</b>: admin routes it to a department and staff member</sub>
+    </td>
+  </tr>
+  <tr>
 
-Example Markdown after adding screenshots:
-
-```markdown
-![CIVIIC Home Page](docs/screenshots/home.png)
-
-![Citizen Dashboard](docs/screenshots/citizen-dashboard.png)
-
-![Admin Dashboard](docs/screenshots/admin-dashboard.png)
-
-![Staff Dashboard](docs/screenshots/staff-dashboard.png)
-```
-
-Add only screenshots that actually exist in the repository.
-
+    <td width="30%" align="center">
+      <img src="docs/staff-dashboard.png" alt="Department staff dashboard" width="100%"/>
+      <br/><sub><b>Staff dashboard</b>: department queue and work assigned to you</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/staff-issues.png" alt="Department complaint queue" width="100%"/>
+      <br/><sub><b>Department queue</b>: search and filter the department's complaints</sub>
+    </td>
+    <td width="30%" align="center">
+      <img src="docs/admin-issues.png" alt="Admin issue management table" width="100%"/>
+      <br/><sub><b>Issue management</b>: every complaint with filters and pagination</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/admin-departments.png" alt="Department management page" width="100%"/>
+      <br/><sub><b>Departments</b>: contact details, SLA hours and status</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/admin-staff.png" alt="Staff management page" width="100%"/>
+      <br/><sub><b>Staff management</b>: accounts, departments and status</sub>
+    </td>
+  </tr>
+</table>
 # 🤖 AI DEVELOPMENT EXPERIENCE – CODE0
 
 During the development of CIVIIC, I used Code0 (CodeZero), an AI-powered VS Code extension, to understand the existing codebase, review application architecture, analyze backend security, identify potential vulnerabilities and improve implementation quality.
